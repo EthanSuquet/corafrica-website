@@ -690,7 +690,9 @@ def programme_groups(cols=2, education_shot=None):
             + (single_shot(*education_shot) if education_shot else "")
             + '    <h3 class="group-label">Healthcare</h3>\n'
             + grid([link_card(t, b, href, tag=tag) for t, href, tag, b in HEALTHCARE_PROGRAMMES]
-                   + [card(t, b, tag) for t, b, tag in HEALTHCARE_ALSO], cols, m="rail"))
+                   # Medical outreach links to the latest outreach report (Fr. Peter, 2026-12-01).
+                   + [link_card(t, b, OUTREACH["page"], tag=tag, cta="The latest outreach") if t == "Medical outreach"
+                      else card(t, b, tag) for t, b, tag in HEALTHCARE_ALSO], cols, m="rail"))
 
 
 # "Don't say 'Building Now' but ABOUT TO BUILD" (Fr. Peter, WhatsApp, 2026-09-23, of Our Model),
@@ -1591,7 +1593,24 @@ body += sec(head_block("Healthcare", "A child too ill to learn is not being educ
                        "Our investment extends to the health of their mothers.")
             + grid([card("Preventive first", "Preventive care, combating malnutrition, and community education on preventing the transmission of HIV."),
                     card("Community health workers", "A growing team providing health education and accompanying families through the process of seeking care."),
-                    card("Water and sanitation", "Practical hand-washing hygiene, toilets, and water collection and treatment &mdash; taught in school, extended into the community and to refugee settlements.")], 3),
+                    card("Water and sanitation", "Practical hand-washing hygiene, toilets, and water collection and treatment &mdash; taught in school, extended into the community and to refugee settlements.")], 3)
+            # "Kindly update the medical outreach report with pictures under the healthcare section and the
+            # medical outreach subsection on the WHAT WE DO menu" (Fr. Peter, WhatsApp, 2026-12-01). These
+            # three photographs appear nowhere else on the site.
+            + '    <h3 class="group-label">Medical outreach</h3>\n'
+            + '    <p class="lede" style="max-width:60ch">The latest, in %s: our team screened 675 pupils and '
+              "students for malaria at John Bosco Academy, Adagom, and the Victoria Schools, Ikom. The 587 who tested "
+              "positive were treated on the day, and both schools had health talks on hygiene and malaria "
+              "prevention.</p>\n" % OUTREACH["date"]
+            + shot_grid([("outreach-waiting.jpg", "Children wait beside a health worker as she runs malaria tests at a table",
+                          "Waiting to be tested."),
+                         ("outreach-listen.jpg", "Pupils at their desks listening during a health talk",
+                          "Listening during the health talk."),
+                         ("outreach-team-pupils.jpg", "Students in blue and white uniforms with the outreach team beside a CORAfrica banner",
+                          "Students with the outreach team.")])
+            + '    <div class="button-row">\n'
+              '      <a class="button button--dark" href="%s">Read the outreach report</a>\n' % OUTREACH["page"]
+            + '      <a class="button button--plain" href="programme-school-clinics.html">Our school clinics</a>\n    </div>\n',
             cls="bg-white")
 # What we believe, which ended this page, now opens Our Philosophy on Who We Are (2026-09-23).
 write("what-we-do.html", head("what-we-do.html", "What We Do — CORAfrica",
