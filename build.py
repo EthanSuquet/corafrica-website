@@ -715,6 +715,17 @@ PRESS = [("Vanguard", "July 2026",
           "CORAfrica expands access to education for children in rural communities",
           "On a new classroom block at the Victoria Schools, Ikom, and a six-classroom block at Adagom 3, Ogoja.",
           "https://www.thisdaylive.com/2026/07/30/corafrica-expands-access-to-education-for-children-in-rural-communities/"),
+         # Fr. Peter, WhatsApp, 2026-10-05 and again 2026-11-17: "add these two articles to the menu 'in the
+         # press'". Dated by each page's own datePublished. The Steubenville article names the principal donor;
+         # Ethan chose to link it anyway (2026-12-01). Our own blurb names no one.
+         ("New York Business Now", "July 2026",
+          "CORAfrica marks 20 years and prepares for its first major grant funding initiative",
+          "On twenty years of support from individual donors, and CORAfrica&rsquo;s first step towards institutional grants.",
+          "https://newyorkbusinessnow.com/corafrica-marks-20-years-and-prepares-for-its-first-major-grant-funding-initiative/"),
+         ("American Business Stars", "July 2026",
+          "CORAfrica founder Peter Abue visits the Franciscan University of Steubenville in Ohio, USA",
+          "On Fr. Peter&rsquo;s 2023 visit to Steubenville, and a collaboration to upgrade the Thomas McGettrick Institute of Technology in Moniaya, Ogoja.",
+          "https://americanbusinessstars.com/corafrica-founder-peter-abue-visits-the-franciscan-university-of-steubenville-in-ohio-usa/"),
          ("The Investigator", "July 2024",
           "Nigeria&rsquo;s hero priest fighting poverty with community education interventions",
           "A profile of Fr. Peter Abue and CORAfrica&rsquo;s community education work against rural poverty.",
@@ -739,7 +750,8 @@ PRESS = [("Vanguard", "July 2026",
           "US Country Representative of Children of Rural Africa rounds off visit to Cross River",
           "Coverage of the American board&rsquo;s visit to the projects in Cross River State.",
           "http://crossriverwatch.com/2014/11/us-country-rep-of-children-of-rural-africa-rounds-off-visit-to-cross-river/")]
-HOME_PRESS = [PRESS[0], PRESS[1], PRESS[3]]
+HOME_PRESS = [p for p in PRESS if p[0] in ("Vanguard", "National Catholic Reporter")
+              or p[3].startswith("On a new classroom block")]
 
 # CORAfrica's own story of its twentieth anniversary, forwarded by Fr. Peter at 6:53 PM on
 # 2026-09-22 with "Please Ethan let's fix this story strategically somewhere", and nine
@@ -751,6 +763,22 @@ ANNIVERSARY = dict(
     title="CORAfrica marks twenty years of impact in Nigeria and the USA",
     summary=("Twenty years on, CORAfrica gathered its trustees, partners, donors, volunteers and beneficiaries "
              "in Abuja on 5 August 2026, and celebrated in New York and Pennsylvania too."),
+)
+
+# The latest school medical outreach, from Fr. Peter's write-up on WhatsApp (2026-10-23, "Under Health care
+# and IN THE NEWS"), with the figures and photographs of the "CORAfrica Outreach Report -Aug-Sep 2026" he
+# forwarded on 2026-11-17 (docs/source/, local only). Departures:
+#   - "John Stilley Schools" is "the Victoria Schools", by his ruling of 2026-10-01.
+#   - The dates are his message's, 9 and 12 October. The report puts the same two visits, with the same
+#     figures, in August and September: unresolved, so check with him.
+#   - The report's costs and cost per child are left out: no "what a dollar buys" (2026-09-04).
+#   - Its photographs are not labelled by school, so no caption names one.
+OUTREACH = dict(
+    page="news-medical-outreach-2026.html",
+    date="October 2026",
+    title="Malaria screening for 675 children at two of our schools",
+    summary=("Our medical outreach screened 675 pupils and students for malaria at John Bosco Academy, Adagom, "
+             "and the Victoria Schools, Ikom. The 587 who tested positive were all treated on the day."),
 )
 
 # "Remove John Stilley from every page and say 'Victoria Schools. Ikom' instead", and every photograph
@@ -1486,7 +1514,8 @@ PROGRAMME_BLOCKS = [
     ("Healthcare", None, "02", "Programme", "",
      "Our clinic is built inside the school system, so a child&rsquo;s health is never the reason they miss class. We concentrate on prevention, early detection, health education, and the treatment of diarrhoeal disease and malaria in the under-fives. We invest heavily in the first 1,000 days of life, the window that sets brain development, growth and immune strength. Child welfare carries the same premium, through HELP-A-KID.",
      ["The clinics run medical outreach to underserved places that have none of their own &mdash; rural communities, refugee settlements, schools and orphanages.",
-      "Through them, school children are taught personal hygiene, environmental sanitation, proper handwashing and safe drinking water."]),
+      "Through them, school children are taught personal hygiene, environmental sanitation, proper handwashing and safe drinking water.",
+      "The latest, in %s: 675 pupils screened for malaria at two of our schools, and the 587 who tested positive treated on the day. <a href=\"%s\">Read the report&nbsp;&rarr;</a>" % (OUTREACH["date"], OUTREACH["page"])]),
 ]
 blocks = ""
 for i, (name, img, num, label, alt, txt, points) in enumerate(PROGRAMME_BLOCKS):
@@ -1723,6 +1752,17 @@ programme_page(
                   card("Malaria and the everyday killers", "Malaria testing and treatment, essential medicines, and blood pressure and blood sugar checks."),
                   card("Education alongside treatment", "Health education, hygiene teaching and counselling, so that families take on more of their own health.")], 3, m="list"),
           cls="bg-white")
+    # Fr. Peter, 2026-11-06: "the Healthcare section where the reportage is grossly inadequate".
+    + sec('    <div class="split split--media split--center">\n'
+          '      <div class="media"><img src="img/outreach-fingerprick.jpg" alt="A health worker in a white coat takes '
+          'a finger-prick sample from a pupil at the screening table" loading="lazy" width="900" height="675"></div>\n'
+          "      <div>\n"
+          + head_block("The latest outreach &middot; %s" % OUTREACH["date"], "675 children screened. 587 treated.",
+                       "At John Bosco Academy, Adagom, and the Victoria Schools, Ikom, our team tested every pupil "
+                       "for malaria, treated every child who tested positive on the day, and gave health talks on "
+                       "hygiene and malaria prevention.")
+          + '        <a class="button button--dark" href="%s">Read the report</a>\n' % OUTREACH["page"]
+          + "      </div>\n    </div>\n", cls="grad-paper-warm")
     + sec(head_block("What children are taught", "Prevention, in the school day.",
                      "Through the clinics and the outreaches, school children are taught personal hygiene, "
                      "environmental sanitation, proper handwashing, safe drinking water, nutrition, malaria "
@@ -2425,6 +2465,76 @@ write(ANNIVERSARY["page"], head(ANNIVERSARY["page"], "Twenty Years of CORAfrica 
       + BANNER + header("news.html") + '<main id="main">\n' + body + "</main>\n" + FOOTER)
 
 
+# ============================================================== news-medical-outreach (OUTREACH)
+OUTREACH_FIGURES = [("675", "Screened", "Pupils and students, at two schools"),
+                    ("587", "Treated", "Tested positive, given antimalarials on the day"),
+                    ("87%", "Positive", "Nearly nine in ten children screened"),
+                    ("2", "Schools", "John Bosco Academy and the Victoria Schools")]
+fig = ""
+for n, l, note in OUTREACH_FIGURES:
+    fig += ('        <div>\n          <div class="stat-n">%s</div>\n'
+            '          <div class="stat-l">%s</div>\n'
+            '          <div class="stat-note">%s</div>\n        </div>\n' % (n, l, note))
+body = ('<section class="page-hero-light grad-white-paper">\n  <div class="shell">\n'
+        '    <a class="back-link" href="news.html">&larr; News</a>\n'
+        '    <p class="kicker">From CORAfrica &middot; %s</p>\n' % OUTREACH["date"]
+        + "    <h1>%s.</h1>\n" % OUTREACH["title"]
+        + '    <p class="lede">Pupils and students at John Bosco Academy in Adagom, Ogoja, and the Victoria Schools '
+          "in Victoria, Ikom, have received the latest of CORAfrica&rsquo;s regular school medical outreaches: part "
+          "of our work to keep children well, and keep them in class.</p>\n"
+          "  </div>\n</section>\n")
+body += sec(wide_shot("outreach-rdt-wide.jpg",
+                      "Health workers in white coats run malaria tests for pupils at a table stacked with test kits",
+                      "Malaria rapid diagnostic tests at the screening table.", 1080, 487, crop_m=True)
+            + article(
+    "The first outreach was held on Friday 9 October 2026 at John Bosco Academy, Adagom, in Ogoja. Our team "
+    "screened 300 pupils and students for malaria with rapid diagnostic test (RDT) kits. 267 tested positive, and "
+    "every one of them was given antimalarial medication.",
+    "The second followed on Monday 12 October 2026 at the Victoria Schools, Victoria, Ikom, in Cross River State. "
+    "There 375 pupils and students were screened, and the 320 who tested positive were treated too.",
+    "Both visits also brought health talks and sensitisation sessions on personal hygiene, on preventing malaria, "
+    "and on why a child should be tested before taking any medication: practical lessons the children can carry "
+    "home to their families."),
+            cls="grad-paper-warm", extra="section--flush-top section")
+body += sec_wide('    <div class="panel">\n'
+                 '      <div class="panel-head">\n'
+                 '        <p class="kicker">The outreach in figures</p>\n'
+                 '        <p class="panel-note">From the outreach team&rsquo;s report. <a href="programme-school-clinics.html">'
+                 "About our school clinics&nbsp;&rarr;</a></p>\n"
+                 "      </div>\n"
+                 '      <div class="stats stats--4">\n' + fig + "      </div>\n    </div>\n",
+                 cls="grad-paper-warm", extra="section--tight")
+body += sec(head_block("Why we do it", "A sick child cannot learn.")
+            + article(
+    "CORAfrica Nigeria runs these outreaches to ease the burden on vulnerable parents, who already struggle to "
+    "meet their children&rsquo;s educational needs and then face the cost of their healthcare on top.",
+    "Ill health is one of the reasons children in underserved communities miss school. When a child falls ill, "
+    "their education is disrupted, and their learning and development suffer with it. So we keep returning to "
+    "our schools with screening, treatment and prevention, to help children stay healthy enough to attend "
+    "consistently.")
+            + shot_grid([("outreach-queue.jpg", "Pupils in blue and white uniforms queue at the screening table beside a CORAfrica banner",
+                          "Queuing for screening."),
+                         ("outreach-kits.jpg", "A health worker and a pupil at a table of test kits and medicines",
+                          "Test kits and antimalarial medicines."),
+                         ("outreach-talk.jpg", "A health worker in blue scrubs gives a talk to a classroom of pupils",
+                          "A health talk on hygiene and malaria prevention."),
+                         ("outreach-pupils.jpg", "A large group of young pupils in yellow and check uniforms outside their classrooms",
+                          "Pupils with the outreach team.")]),
+            cls="bg-white")
+body += sec(head_block("Healthcare at CORAfrica", "A clinic inside the school system.",
+                       "The outreach is one part of our healthcare programme, alongside our school clinics and the "
+                       "hygiene and sanitation we teach in the school day.")
+            + '    <div class="button-row">\n'
+              '      <a class="button button--dark" href="programme-school-clinics.html">Our school clinics</a>\n'
+              '      <a class="button button--plain" href="our-model.html">How the model works</a>\n    </div>\n',
+            cls="grad-warm-white")
+body += sec_wide(donate_band(), cls="bg-paper", extra="section--flush-top section--tight")
+write(OUTREACH["page"], head(OUTREACH["page"], "Malaria Screening at Two Schools — CORAfrica",
+      "CORAfrica's school medical outreach screened 675 pupils for malaria at John Bosco Academy, Adagom, and the "
+      "Victoria Schools, Ikom, and treated the 587 who tested positive.", "img/outreach-queue.jpg")
+      + BANNER + header("news.html") + '<main id="main">\n' + body + "</main>\n" + FOOTER)
+
+
 # ============================================================== news
 items = ""
 for outlet, date, title, blurb, url in PRESS:
@@ -2439,15 +2549,23 @@ body = ('<section class="page-hero-light grad-white-paper">\n  <div class="shell
         '    <p class="lede">Our work has been covered by the National Catholic Reporter, by Vanguard and ThisDay '
         "&mdash; two of Nigeria&rsquo;s largest national dailies &mdash; and by regional press since 2014. Where we "
         "make a claim on this site, these are the places you can check it.</p>\n  </div>\n</section>\n")
-# Our own news leads, above the press: the anniversary story (ANNIVERSARY).
-body += sec('    <div class="split split--media split--center">\n'
-            '      <div class="media"><img src="img/anniversary-us-group.jpg" alt="Six supporters in CORAfrica caps '
-            'on either side of the twentieth-anniversary banner" loading="lazy" width="900" height="675"></div>\n'
-            "      <div>\n"
-            + head_block("From CORAfrica &middot; %s" % ANNIVERSARY["date"], ANNIVERSARY["title"] + ".",
-                         ANNIVERSARY["summary"])
-            + '        <a class="button button--dark" href="%s">Read the story</a>\n' % ANNIVERSARY["page"]
-            + "      </div>\n    </div>\n", cls="grad-paper-warm", extra="section--flush-top section")
+# Our own news leads, above the press, newest first: the medical outreach (OUTREACH), then the anniversary
+# story (ANNIVERSARY).
+OWN_NEWS = [(OUTREACH, "outreach-line.jpg",
+             "Pupils line up at a table of test kits as health workers screen them for malaria"),
+            (ANNIVERSARY, "anniversary-us-group.jpg",
+             "Six supporters in CORAfrica caps on either side of the twentieth-anniversary banner")]
+own = ""
+for i, (story, img, alt) in enumerate(OWN_NEWS):
+    pic = ('      <div class="media"><img src="img/%s" alt="%s" loading="lazy" width="900" height="675"></div>\n'
+           % (img, alt))
+    words = ("      <div>\n"
+             + head_block("From CORAfrica &middot; %s" % story["date"], story["title"] + ".", story["summary"])
+             + '        <a class="button button--dark" href="%s">Read the story</a>\n' % story["page"]
+             + "      </div>\n")
+    own += ('    <div class="split split--media split--center"%s>\n' % (' style="margin-top:4rem"' if i else "")
+            + pic + words + "    </div>\n")
+body += sec(own, cls="grad-paper-warm", extra="section--flush-top section")
 body += sec('    <h2 class="group-label">In the press</h2>\n' + items, cls="bg-white")
 body += sec(head_block("Press enquiries", "For interviews, images or further information.",
                        "Contact us and we will put you in touch with the right person. You can also follow our work on "
@@ -2455,8 +2573,8 @@ body += sec(head_block("Press enquiries", "For interviews, images or further inf
             + contact_block(),
             cls="grad-white-strong")
 write("news.html", head("news.html", "In the News — CORAfrica",
-      "CORAfrica's twentieth anniversary, and CORAfrica in Vanguard, ThisDay, the National Catholic Reporter, The "
-      "Investigator, Orient Daily News and CrossRiverWatch.")
+      "CORAfrica's latest school medical outreach and its twentieth anniversary, and CORAfrica in Vanguard, ThisDay, "
+      "the National Catholic Reporter, The Investigator, Orient Daily News and CrossRiverWatch.")
       + BANNER + header("news.html") + '<main id="main">\n' + body + "</main>\n" + FOOTER)
 
 

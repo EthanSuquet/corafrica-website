@@ -313,6 +313,24 @@ nothing else. Four departures from it are recorded at the top of the strategic-p
   shows clearly beside the headline (Ethan, 2026-10-01). On desktop the photograph takes the right of the card
   and fades into the dark under the text; on tablets and phones it sits above the text.
 
+## WhatsApp catch-up of 1 December 2026
+
+Everything Fr. Peter asked for on the website between 5 October and 1 December:
+
+- **The school medical outreach** ("Under Health care and IN THE NEWS", 2026-10-23, chased on 11-06 and 11-17) has a
+  page of its own, `news-medical-outreach-2026.html`, built from `OUTREACH` in `build.py`. It leads News, gets a
+  "latest outreach" section on the school clinics page, and gets a line under Healthcare on What We Do. The figures
+  and photographs come from the *Outreach Report Aug–Sep 2026* he forwarded on 11-17 (`docs/source/`, local only).
+  ⚠️ **The dates are unresolved.** His message says 9 and 12 October, while the report puts the same two visits,
+  with the same numbers, in August and September. The site follows his message. The report's costs are not
+  published (no "what a dollar buys").
+- **Two articles under "In the press"** (asked 10-05 and 11-17): New York Business Now and American Business Stars,
+  both dated July 2026 by their own pages. ⚠️ The Steubenville article names the principal donor; Ethan chose to link
+  it anyway (2026-12-01). Nothing on our own pages names him.
+- **Not website work, still owed to them:** a `development@` mailbox for Rotimi Padonu (Fr. Peter, 11-24, wrote
+  `development@corafrica.org`; the domain is `corafrica.org.ng`), mailboxes for Adewale Ajayi and Fr. Peter
+  (Wale, 11-22), "access to the website" (Wale, 11-26), and GitHub login details (asked 12-01).
+
 ## Phones and tablets (audit of 1 October 2026)
 
 Every page was captured at 390px and compared with desktop, and the findings were fixed site-wide. The rules

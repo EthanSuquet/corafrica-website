@@ -1207,3 +1207,13 @@ h1, h2, h3, .h2, .statement, .pull { text-wrap: balance; }
   .footer-col p { font-size: 14px; line-height: 1.5; }
   .footer-col a { display: inline-block; padding: 6px 0; }
 }
+
+/* ---- 2026-12-01: four figures in a row (the medical outreach story); 2 x 2 on tablets and phones ---- */
+.stats--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 24px; }
+.stats--4 .stat-n { font-size: 44px; }
+@media (max-width: 1023px) {
+  .stats--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .stats--4 .stat-n { font-size: 40px; }
+}
